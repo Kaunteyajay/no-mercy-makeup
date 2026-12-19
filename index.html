@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shut Up & Eyeliner — 3D</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="ui-mode">
+  <canvas id="sceneCanvas"></canvas>
+
+  <div id="hud">
+    <div id="timerBox">60s</div>
+    <div id="gasWrap">
+      <div id="gasLabel"><span>🌶️ MOMOS GAS</span><span id="gasPct">10%</span></div>
+      <div id="gasTrack"><div id="gasFill"></div></div>
+    </div>
+    <button id="windowBtn" class="hud-btn">🪟 SHUT</button>
+    <button id="micBtn" class="hud-btn">🎤 OFF</button>
+    <button id="muteBtn" class="hud-btn">🔊</button>
+  </div>
+
+  <div id="toast"></div>
+  <div id="alertChip"></div>
+
+  <div id="sabotageBar">
+    <div id="sabotageTitle">😈 P1 DRIVER SABOTAGE</div>
+    <button id="btnBump">💥 BUMP (A)</button>
+    <button id="btnMud">💩 KICHAD (S)</button>
+    <button id="btnSwerve">🌀 SWERVE (D)</button>
+    <div id="missionText"></div>
+  </div>
+
+  <div id="dock">
+    <div class="tool-row">
+      <button class="tool-btn selected" data-tool="eyeliner" id="tEyeliner">
+        <span class="ico">🖊️</span><span>Eyeliner</span>
+      </button>
+      <button class="tool-btn" data-tool="lipstick" id="tLipstick">
+        <span class="ico">💄</span><span>Lipstick</span>
+      </button>
+      <button class="tool-btn" data-tool="bindi" id="tBindi">
+        <span class="ico">🔴</span><span>Bindi</span>
+      </button>
+      <button class="tool-btn" data-tool="glueA" id="tGlueA">
+        <span class="cap-badge cap-safe" id="capA"></span>
+        <span class="ico">🧴</span><span>Glue A</span>
+      </button>
+      <button class="tool-btn" data-tool="glueB" id="tGlueB">
+        <span class="cap-badge cap-sus" id="capB"></span>
+        <span class="ico">🧴</span><span>Glue B</span>
+      </button>
+    </div>
+    <button id="btnDupatta">🧣 HOLD DUPATTA TO HIDE FROM AUNTY (SPACE)</button>
+  </div>
+
+  <div id="startScreen" class="overlay">
+    <h1 class="hero-title">SHUT UP &amp;<br>EYELINER 3D</h1>
+    <p class="hero-sub"><b>Level 1: Toxic Ex ki Shaadi — 60s left.</b><br>Speeding neon auto mein <b>3D face</b> par bina Undo ke makeup karo. Ek galti aur family group leak!</p>
+    <div class="rules-box">
+      • <b>NO UNDO:</b> Dotted guides par draw karo (badi pothole pe tool udd kar <b>Permanent Marker / Ketchup</b> ban jayega!).<br>
+      • <b>FEVIKWIK TRAP:</b> <b>Glue A / Glue B</b> mein ek bottle ka cap <b>RED</b> hai — galat lagayi to aankh 4.5s seal!<br>
+      • <b>MOMOS GAS vs WINDOW:</b> Band = green fog + mascara smudge. Khuli = kichad splatter!<br>
+      • <b>RED LIGHT AUNTY:</b> Signal laal ho to <b>DUPATTA HOLD</b> karo warna photo leak.<br>
+      • <b>MIC MODE:</b> ON karke hasoge to haath jhatke se khisk jayega!
+    </div>
+    <div class="mode-row">
+      <button id="modeSolo" class="mode-btn active">🧍 Solo (Pagal Auto)</button>
+      <button id="mode2p" class="mode-btn">😈 2P Bestie Sabotage</button>
+    </div>
+    <button id="startBtn" class="cta">AUTO CHALAO! ▶</button>
+  </div>
+
+  <div id="endModal" class="overlay hidden">
+    <canvas id="cardCanvas" width="760" height="920"></canvas>
+    <button id="downloadBtn" class="cta">📥 Download 3D Leak Card (PNG)</button>
+    <button id="retryBtn" class="cta secondary">🔁 Dobara Khelo (Glue Shuffle)</button>
+  </div>
+
+  <div id="bootError">
+    <h2>3D Engine Load Nahi Ho Paya</h2>
+    <p id="bootErrorMsg">Internet check karo aur page refresh karo (Three.js CDN se load hota hai).</p>
+  </div>
+
+  <script>
+    window.addEventListener('error', (e) => {
+      if (!window.__GAME_BOOTED__) {
+        const box = document.getElementById('bootError');
+        const msg = document.getElementById('bootErrorMsg');
+        if (box && msg) {
+          msg.textContent = e.message || 'Check browser Console (F12) for error.';
+          box.style.display = 'flex';
+        }
+      }
+    });
+    setTimeout(() => {
+      if (!window.__GAME_BOOTED__) {
+        document.getElementById('bootError').style.display = 'flex';
+      }
+    }, 8000);
+  </script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
